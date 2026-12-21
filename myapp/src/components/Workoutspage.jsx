@@ -275,6 +275,7 @@ const WorkoutsPage = () => {
                   muted
                   defaultMuted
                   playsInline
+                  preload="metadata"
                   ref={el => { if (el) el.muted = true; }}
                   className={`w-full h-full object-cover ${loadingVideos[index] || videoErrors[index] ? 'hidden' : 'block'}`}
                   onLoadedData={() => handleVideoLoad(index)}

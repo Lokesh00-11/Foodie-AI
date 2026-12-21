@@ -3,7 +3,7 @@ import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faDumbbell, faLeaf, faComments, faHistory, 
-  faCog, faHome, faUser, faUtensils, faSearch, faBell, faChevronDown, faCamera, faMoon, faSun, faBars, faTimes
+  faCog, faHome, faUser, faUtensils, faSearch, faBell, faChevronDown, faCamera, faMoon, faSun, faBars, faTimes, faSignOutAlt
 } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
 import API_BASE_URL from '../apiConfig';
@@ -216,7 +216,7 @@ const DashboardLayout = () => {
 
         {/* User Card */}
         <div className="p-4 bg-black/10">
-          <div className="flex items-center gap-3.5 px-4 py-3 bg-black/20 rounded-xl border border-white/5 relative group cursor-pointer hover:bg-black/30 transition-all shadow-inner" onClick={() => fileInputRef.current.click()}>
+          <div className="flex items-center gap-3.5 px-4 py-3 bg-black/20 rounded-xl border border-white/5 relative group cursor-pointer hover:bg-black/30 transition-all shadow-inner" onClick={() => routerNavigate('/profile')}>
             <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
             <div className="relative w-10 h-10 rounded-full bg-white/20 flex items-center justify-center border border-white/10 overflow-hidden shrink-0">
               {profilePic ? (
@@ -330,16 +330,29 @@ const DashboardLayout = () => {
                     <h3 className="font-bold text-theme-text text-sm truncate">{userName}</h3>
                     <p className="text-xs text-theme-muted truncate mt-0.5">{userEmail}</p>
                   </div>
-                  <div className="p-2">
+                  <div className="p-2 space-y-1">
                     <button
                       onClick={() => {
                         setShowProfileMenu(false);
                         routerNavigate('/profile');
                       }}
-                      className="w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold text-theme-text hover:bg-theme-bg rounded-xl transition-colors"
+                      className="w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold text-theme-text hover:bg-theme-bg rounded-xl transition-colors cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faUser} className="text-theme-primary" />
                       View Profile
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowProfileMenu(false);
+                        localStorage.removeItem("currentUserEmail");
+                        localStorage.removeItem("userName");
+                        localStorage.removeItem("activePlan");
+                        routerNavigate('/');
+                      }}
+                      className="w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition-colors cursor-pointer"
+                    >
+                      <FontAwesomeIcon icon={faSignOutAlt} className="text-rose-500" />
+                      Logout
                     </button>
                   </div>
                 </div>

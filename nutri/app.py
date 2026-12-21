@@ -23,7 +23,33 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[
+    "https://lokesh00-11.github.io",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    r"https://.*\.up\.railway\.app"
+])
+
+# ---------------- SECURITY HEADERS & RATE LIMITING ----------------
+AUTH_ATTEMPTS = {}
+
+def is_rate_limited(ip, limit=15, window_seconds=300):
+    now = datetime.now().timestamp()
+    attempts = [t for t in AUTH_ATTEMPTS.get(ip, []) if now - t < window_seconds]
+    if len(attempts) >= limit:
+        AUTH_ATTEMPTS[ip] = attempts
+        return True
+    attempts.append(now)
+    AUTH_ATTEMPTS[ip] = attempts
+    return False
+
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 # ---------------- DATABASE CONFIGURATION ----------------
 # Use environment variable DATABASE_URL if available, else local PostgreSQL
@@ -32,6 +58,10 @@ if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+    "pool_pre_ping": True,
+    "pool_recycle": 300,
+}
 
 db = SQLAlchemy(app)
 
@@ -668,6 +698,8 @@ def delete_plan(plan_id):
 # ---------------- AUTH & SECURE REGISTRATION ----------------
 @app.route("/api/register", methods=["POST"])
 def register():
+    if is_rate_limited(request.remote_addr):
+        return jsonify({"success": False, "error": "Too many attempts. Please try again in 5 minutes."}), 429
     try:
         data = request.get_json()
         name = data.get("name")
@@ -693,6 +725,8 @@ def register():
 
 @app.route("/api/login", methods=["POST"])
 def login():
+    if is_rate_limited(request.remote_addr):
+        return jsonify({"success": False, "error": "Too many login attempts. Please try again in 5 minutes."}), 429
     try:
         data = request.get_json()
         email = (data.get("email") or "").strip().lower()

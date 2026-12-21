@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeartbeat, faLock, faEnvelope, faUser, faSpinner, faShieldAlt } from '@fortawesome/free-solid-svg-icons';
 import API_BASE_URL from '../apiConfig';
 
 const Auth = () => {
-  const [isRegister, setIsRegister] = useState(false);
+  const location = useLocation();
+  const [isRegister, setIsRegister] = useState(Boolean(location.state?.isRegister));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -128,8 +129,8 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-tr from-slate-900 via-slate-800 to-emerald-950 p-6 font-sans">
-      <div className="w-full max-w-md bg-theme-card/10 backdrop-blur-md border border-white/10 rounded-3xl shadow-2xl p-8 text-center relative overflow-hidden">
+    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 p-6 font-sans">
+      <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-emerald-500/20 rounded-3xl shadow-2xl p-8 text-center relative overflow-hidden">
         
         {/* Decorative background gradients */}
         <div className="absolute -top-10 -right-10 w-36 h-36 bg-theme-accent/20 rounded-full blur-2xl pointer-events-none" />
@@ -179,7 +180,7 @@ const Auth = () => {
                   maxLength={6}
                   value={twoFactorOtp}
                   onChange={(e) => setTwoFactorOtp(e.target.value.replace(/\D/g, ''))}
-                  className="w-48 mx-auto text-center tracking-[8px] text-2xl font-black bg-theme-card/40 text-white border-2 border-emerald-500 rounded-xl py-3 outline-none"
+                  className="w-48 mx-auto text-center tracking-[8px] text-2xl font-black bg-slate-800/90 text-white caret-emerald-400 border-2 border-emerald-500 rounded-xl py-3 outline-none"
                   placeholder="• • • • • •"
                   autoFocus
                   required 
@@ -212,14 +213,14 @@ const Auth = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {isRegister && (
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-theme-border">
+                <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-400">
                   <FontAwesomeIcon icon={faUser} className="text-sm" />
                 </span>
                 <input 
                   type="text" 
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-theme-card/40 text-white placeholder:text-theme-border border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-theme-accent/30 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
+                  className="w-full bg-slate-800/90 text-white caret-emerald-400 placeholder:text-slate-400 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
                   placeholder="Full Name" 
                   style={{ paddingLeft: '44px' }}
                   required 
@@ -228,14 +229,14 @@ const Auth = () => {
             )}
             
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-theme-border">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-400">
                 <FontAwesomeIcon icon={faEnvelope} className="text-sm" />
               </span>
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-theme-card/40 text-white placeholder:text-theme-border border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-theme-accent/30 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
+                className="w-full bg-slate-800/90 text-white caret-emerald-400 placeholder:text-slate-400 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
                 placeholder="Email Address" 
                 style={{ paddingLeft: '44px' }}
                 required 
@@ -243,14 +244,14 @@ const Auth = () => {
             </div>
 
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-theme-border">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-400">
                 <FontAwesomeIcon icon={faLock} className="text-sm" />
               </span>
               <input 
                 type="password" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-theme-card/40 text-white placeholder:text-theme-border border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-theme-accent/30 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
+                className="w-full bg-slate-800/90 text-white caret-emerald-400 placeholder:text-slate-400 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
                 placeholder="Password" 
                 style={{ paddingLeft: '44px' }}
                 required 
@@ -259,14 +260,14 @@ const Auth = () => {
 
             {isRegister && (
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-theme-border">
+                <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-400">
                   <FontAwesomeIcon icon={faLock} className="text-sm" />
                 </span>
                 <input 
                   type="password" 
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-theme-card/40 text-white placeholder:text-theme-border border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-theme-accent/30 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
+                  className="w-full bg-slate-800/90 text-white caret-emerald-400 placeholder:text-slate-400 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-11 pr-4 py-3.5 text-sm transition outline-none font-medium" 
                   placeholder="Confirm Password" 
                   style={{ paddingLeft: '44px' }}
                   required 

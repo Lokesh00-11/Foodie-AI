@@ -795,10 +795,10 @@ const TrackerDashboard = () => {
                                       e.stopPropagation();
                                       setUnlockedMeals(prev => ({ ...prev, [meal]: true }));
                                     }}
-                                    className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-500 cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors shadow-xs"
+                                    className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-slate-800 text-white border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors shadow-xs"
                                     title="Click to unlock past meal"
                                   >
-                                    <FontAwesomeIcon icon={faLock} className="mr-1 text-[8px] text-slate-800 dark:text-slate-200" />
+                                    <FontAwesomeIcon icon={faLock} className="mr-1 text-[8px] text-amber-400" />
                                     Closed (Unlock)
                                   </span>
                                 )}
